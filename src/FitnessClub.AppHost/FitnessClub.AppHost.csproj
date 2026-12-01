@@ -2,7 +2,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FitnessClub.Api\FitnessClub.Api.csproj" />
+    <ProjectReference Include="..\FitnessClub.Generator\FitnessClub.Generator.csproj" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Kafka" Version="13.6.5" />
   </ItemGroup>
 
   <PropertyGroup>
