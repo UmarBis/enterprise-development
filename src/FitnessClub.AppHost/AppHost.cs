@@ -19,4 +19,11 @@ builder.AddProject<Projects.FitnessClub_Generator>("fitnessclub-generator")
     .WaitFor(kafka)
     .WithArgs("25");
 
+// Клиент (Blazor WebAssembly): ClientHost раздаёт статику WASM-приложения
+// и проксирует запросы /api/* на REST-сервер через YARP.
+builder.AddProject<Projects.FitnessClub_ClientHost>("fitnessclub-client")
+    .WithEnvironment("ApiEndpoint", api.GetEndpoint("http"))
+    .WaitFor(api)
+    .WithHttpHealthCheck("/health");
+
 builder.Build().Run();
