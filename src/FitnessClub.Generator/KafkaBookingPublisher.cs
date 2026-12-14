@@ -13,7 +13,7 @@ namespace FitnessClub.Generator;
 /// </summary>
 public sealed class KafkaBookingPublisher : IDisposable
 {
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web);
 
     private readonly IProducer<string, string> _producer;
     private readonly string _topic;
@@ -46,7 +46,7 @@ public sealed class KafkaBookingPublisher : IDisposable
         foreach (var booking in batch)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var payload = JsonSerializer.Serialize(booking, JsonOptions);
+            var payload = JsonSerializer.Serialize(booking, _jsonOptions);
             for (var attempt = 1; ; attempt++)
             {
                 try

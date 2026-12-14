@@ -10,7 +10,7 @@ namespace FitnessClub.Generator;
 /// </summary>
 public sealed class BookingGenerator
 {
-    private static readonly string[] Halls =
+    private static readonly string[] _halls =
         ["Силовой зал", "Зал групповых занятий", "Зал единоборств", "Бассейн", "Кардио-зал"];
 
     private readonly Faker _faker;
@@ -35,7 +35,7 @@ public sealed class BookingGenerator
             Id: Guid.NewGuid(),
             ClientId: client,
             TrainerId: trainer,
-            HallName: _faker.PickRandom(Halls),
+            HallName: _faker.PickRandom(_halls),
             ScheduledAt: now.AddDays(_faker.Random.Int(1, 60))
                           .AddHours(_faker.Random.Int(7, 21)),
             IsTrial: _faker.Random.Bool(0.2f));

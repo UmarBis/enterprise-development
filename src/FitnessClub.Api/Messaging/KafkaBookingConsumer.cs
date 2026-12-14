@@ -22,7 +22,7 @@ public sealed class KafkaBookingConsumer(
     ILogger<KafkaBookingConsumer> logger) : BackgroundService
 {
     private const int MaxAttempts = 5;
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web);
 
     /// <inheritdoc/>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -98,7 +98,7 @@ public sealed class KafkaBookingConsumer(
         BookingImportDto? dto;
         try
         {
-            dto = JsonSerializer.Deserialize<BookingImportDto>(result.Message.Value, JsonOptions);
+            dto = JsonSerializer.Deserialize<BookingImportDto>(result.Message.Value, _jsonOptions);
         }
         catch (JsonException ex)
         {
